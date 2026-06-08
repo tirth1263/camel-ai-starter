@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CAMEL-AI Starter Agent</title>
+    <meta
+      name="description"
+      content="Benchmark OpenAI and Nebius models with CAMEL-AI and visualize tokens-per-second speed."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="CAMEL-AI Starter Agent home">
+        <span class="brand-mark">C</span>
+        <span>CAMEL-AI Starter</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#models">Models</a>
+        <a href="https://github.com/tirth1263/camel-ai-starter">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          src="assets/hero-dashboard.png"
+          alt="AI model benchmarking dashboard showing OpenAI and Nebius speed bars"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">OpenAI + Nebius speed benchmarking</p>
+          <h1 id="hero-title">CAMEL-AI Starter Agent</h1>
+          <p class="hero-copy">
+            A deployment-ready benchmark starter that uses CAMEL agents to compare model responsiveness and visualize output tokens per second.
+          </p>
+          <div class="hero-actions" aria-label="Project actions">
+            <a class="primary-action" href="https://github.com/tirth1263/camel-ai-starter">View Repository</a>
+            <a class="secondary-action" href="#benchmark">Explore Benchmark</a>
+          </div>
+        </div>
+        <div class="hero-metrics" aria-label="Sample benchmark metrics">
+          <span><strong>5</strong> default models</span>
+          <span><strong>2</strong> providers</span>
+          <span><strong>3</strong> export formats</span>
+        </div>
+      </section>
+
+      <section class="benchmark-section" id="benchmark" aria-labelledby="benchmark-title">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive sample</p>
+          <h2 id="benchmark-title">Benchmark Console</h2>
+        </div>
+
+        <div class="benchmark-shell">
+          <aside class="controls" aria-label="Benchmark filters">
+            <label for="provider-select">Provider</label>
+            <select id="provider-select">
+              <option value="all">All providers</option>
+              <option value="OpenAI">OpenAI</option>
+              <option value="Nebius">Nebius</option>
+            </select>
+
+            <label for="runs-range">Runs per model</label>
+            <input id="runs-range" type="range" min="1" max="5" value="3" />
+            <output id="runs-output" for="runs-range">3</output>
+
+            <div class="command-block" aria-label="Terminal command">
+              <span>uv run agent.py --runs <b id="command-runs">3</b></span>
+            </div>
+          </aside>
+
+          <div class="chart-panel" aria-label="Sample tokens per second chart">
+            <div class="chart-header">
+              <span>Model speed</span>
+              <strong>tokens/sec</strong>
+            </div>
+            <div id="bars" class="bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="models-section" id="models" aria-labelledby="models-title">
+        <div class="section-heading">
+          <p class="eyebrow">Default lineup</p>
+          <h2 id="models-title">Current Models</h2>
+        </div>
+        <div class="model-grid">
+          <article class="model-card">
+            <span>OpenAI</span>
+            <h3>GPT-4O Mini</h3>
+            <p>Fast general-purpose model for quick agent workflows and low-latency experiments.</p>
+          </article>
+          <article class="model-card">
+            <span>OpenAI</span>
+            <h3>GPT-4O</h3>
+            <p>Stronger multimodal model option for broader production-quality responses.</p>
+          </article>
+          <article class="model-card">
+            <span>Nebius</span>
+            <h3>Kimi-K2-Instruct</h3>
+            <p>Instruction-tuned model available through Nebius Studio's model endpoint.</p>
+          </article>
+          <article class="model-card">
+            <span>Nebius</span>
+            <h3>Qwen3-Coder-480B-A35B-Instruct</h3>
+            <p>Large coding-focused model for developer and agent benchmark comparisons.</p>
+          </article>
+          <article class="model-card">
+            <span>Nebius</span>
+            <h3>GLM-4.5-Air</h3>
+            <p>Efficient open model option for comparing throughput across providers.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built with CAMEL-AI, Python, uv, and GitHub Pages.</span>
+      <a href="https://github.com/tirth1263/camel-ai-starter">github.com/tirth1263/camel-ai-starter</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

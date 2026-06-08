@@ -1,0 +1,33 @@
+[project]
+name = "camel-ai-starter"
+version = "0.1.0"
+description = "Benchmark OpenAI and Nebius models with CAMEL-AI and visualize tokens-per-second performance."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Tirth Rank", email = "tirth.rank@gmail.com" }
+]
+keywords = ["camel-ai", "benchmark", "openai", "nebius", "llm", "tokens-per-second"]
+dependencies = [
+  "camel-ai>=0.2.90",
+  "matplotlib>=3.10.0",
+  "python-dotenv>=1.0.1",
+  "rich>=13.9.0",
+  "tiktoken>=0.11.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/tirth1263/camel-ai-starter"
+Repository = "https://github.com/tirth1263/camel-ai-starter"
+Website = "https://tirth1263.github.io/camel-ai-starter/"
+
+[project.scripts]
+camel-ai-starter = "camel_ai_starter.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/camel_ai_starter"]
